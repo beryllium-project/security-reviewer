@@ -141,6 +141,9 @@ tool only for public research. If a maintained helper is absent or fails,
 record the limitation and stop the affected phase rather than substituting
 another command.
 
+The publication-gate commands in `## Publication gate` are admitted only as
+responsible-human commands, outside this list.
+
 Target execution is prohibited by default. The only exception is a command the
 user approves in the current session by its exact command text. Each approved
 command:
@@ -159,6 +162,36 @@ A package with no executed approval is `static-only`. Never claim execution
 that the manifest and retained evidence do not represent. Never build, test,
 compile, source, import, install, or otherwise run target or sibling content
 by any other route.
+
+## Publication gate
+
+Before any push to a public remote, public repository creation, visibility
+change, or public release, pull-request, issue, or wiki text, and whenever the
+user says `check publication gate` or an obvious case, singular, or plural
+variant, the agent loads the user-level `beryllium-publication-gate` skill
+(`PMD-20261108-001`) and applies its procedure to this repository:
+
+```sh
+python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate check --repo . --remote <remote>
+```
+
+Before public repository creation or a visibility change, after fetching every
+ref including tags, the procedure also requires:
+
+```sh
+python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate audit --repo . --all-refs
+```
+
+These commands run Python and Git, which the agent may not run here, so they
+are admitted as responsible-human commands, not agent `execute` commands. The
+agent gives the human the exact command and remote and continues only on a
+reported exit 0. It stops on exit 1 (a finding) or 2 (gate not installed,
+denylist unusable, or visibility undetermined), or when no result is reported.
+Hooks are never bypassed, whether by `git push --no-verify`,
+`-c core.hooksPath=...`, or otherwise. A non-public model is called
+`unlisted`, with nothing else said about it. Passing the gate is not
+publication approval; every push, visibility change, and public submission
+remains a responsible-human action.
 
 ## Required engagement gates
 

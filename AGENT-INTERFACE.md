@@ -226,6 +226,39 @@ revision mismatches and retains hashed evidence. There is no direct Git,
 arbitrary shell, other sibling command, package manager, interpreter, or
 network-client escape hatch. Public network research uses only the web tool.
 
+The publication-gate commands in `## Publication gate` are admitted only as
+responsible-human commands, outside this allowlist.
+
+## Publication gate
+
+Before any push to a public remote, public repository creation, visibility
+change, or public release, pull-request, issue, or wiki text, and whenever the
+user says `check publication gate` or an obvious case, singular, or plural
+variant, the agent loads the user-level `beryllium-publication-gate` skill
+(`PMD-20261108-001`) and applies its procedure to this repository:
+
+```sh
+python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate check --repo . --remote <remote>
+```
+
+Before public repository creation or a visibility change, after fetching every
+ref including tags, the procedure also requires:
+
+```sh
+python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate audit --repo . --all-refs
+```
+
+These commands run Python and Git, which the agent may not run here, so they
+are admitted as responsible-human commands, not agent `execute` commands. The
+agent gives the human the exact command and remote and continues only on a
+reported exit 0. It stops on exit 1 (a finding) or 2 (gate not installed,
+denylist unusable, or visibility undetermined), or when no result is reported.
+Hooks are never bypassed, whether by `git push --no-verify`,
+`-c core.hooksPath=...`, or otherwise. A non-public model is called
+`unlisted`, with nothing else said about it. Passing the gate is not
+publication approval; every push, visibility change, and public submission
+remains a responsible-human action.
+
 ## Independence rule
 
 An independent review package never reads, cites, summarizes, or reconciles

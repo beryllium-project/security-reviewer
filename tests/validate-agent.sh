@@ -405,6 +405,31 @@ for document in "$orchestrator" "$instructions" "$skill"; do
     require_text "$document" 'project-manager/outbox/component-requests.md'
     require_text "$document" 'not as authorization'
 done
+# PMR-141 (PMD-20261108-001): the shared publication gate is mapped to its
+# trigger phrase and admitted only as responsible-human commands.
+publication_gate_check='python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate check --repo . --remote <remote>'
+publication_gate_audit='python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate audit --repo . --all-refs'
+for document in "$orchestrator" "$instructions" "$repository_root/AGENT-INTERFACE.md"; do
+    require_pattern "$document" '^## Publication gate$'
+    require_text "$document" "$publication_gate_check"
+    require_text "$document" "$publication_gate_audit"
+    for phrase in \
+        'Before any push to a public remote, public repository creation, visibility change, or public release, pull-request, issue, or wiki text' \
+        '`check publication gate` or an obvious case, singular, or plural variant' \
+        'the agent loads the user-level `beryllium-publication-gate` skill' \
+        'after fetching every ref including tags' \
+        'admitted as responsible-human commands, not agent `execute` commands' \
+        'admitted only as responsible-human commands, outside this' \
+        'continues only on a reported exit 0' \
+        'It stops on exit 1 (a finding) or 2' \
+        'Hooks are never bypassed' \
+        'A non-public model is called `unlisted`, with nothing else said about it.'; do
+        require_flat_text "$document" "$phrase"
+    done
+    refute_pattern "$document" '^- `?python3'
+done
+require_flat_text "$repository_root/README.md" \
+    '`check publication gate` loads the user-level `beryllium-publication-gate` skill'
 for phrase in 'read-only' 'SR-YYYYMMDD-NNN' 'private' 'NOT RUN' \
     'not formally verified' 'risk acceptance' 'restricted-microsoft'; do
     require_text "$instructions" "$phrase"

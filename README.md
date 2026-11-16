@@ -93,6 +93,13 @@ outside any review or synthesis package, is not target execution, needs no
 `APPROVAL-NNN`, and never falls back to session history, a task/todo database,
 background agents, prior chat, or memory.
 
+Before any push to a public remote, public repository creation, visibility
+change, or public release, pull-request, issue, or wiki text, the shared
+Beryllium publication gate runs first (`PMD-20261108-001`). Its commands run
+Python and Git, so the responsible human runs them; inside the agent,
+`check publication gate` loads the user-level `beryllium-publication-gate`
+skill and gives the exact command. `AGENT-INTERFACE.md` states the procedure.
+
 An independent review never reads, cites, summarizes, or reconciles another
 review package for the same target. Only synthesis mode reads multiple
 packages.
