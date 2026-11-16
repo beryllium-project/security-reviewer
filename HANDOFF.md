@@ -27,18 +27,22 @@ hold ended (`PMD-20261110-003`). Every public push still passes the installed
 gate and needs its own responsible-human decision. The replaced commits are
 identified only in private parent records.
 
-`PMR-141` (`PMD-20261108-001`) adds a `Publication gate` section to the
-repository instructions, the orchestrator profile, and `AGENT-INTERFACE.md`,
-with a `README.md` pointer. Before any push to a public remote, public
-repository creation, visibility change, or public release, pull-request,
-issue, or wiki text, and on `check publication gate`, the agent loads the
-user-level `beryllium-publication-gate` skill and gives the responsible human
-the gate's `check` command, and before public repository creation or a
-visibility change also `audit --repo . --all-refs` after fetching every ref
-including tags. The gate runs Python and Git, which the agent may not run
-here, so its commands are admitted as responsible-human commands; the
-agent's execute allowlist is unchanged. `PMR-151` (`PMD-20261108-003`) is in
-progress in the same owner session.
+`PMR-141` (`PMD-20261108-001`), completed in owner commit
+`68f4379bdd96db622eaa728bfd4fdcc60ec47c1b`, adds a `Publication gate`
+section to the repository instructions, the orchestrator profile, and
+`AGENT-INTERFACE.md`, with a `README.md` pointer. Before any push to a public
+remote, public repository creation, visibility change, or public release,
+pull-request, issue, or wiki text, and on `check publication gate`, the agent
+loads the user-level `beryllium-publication-gate` skill and gives the
+responsible human the gate's `check` command, and before public repository
+creation or a visibility change also `audit --repo . --all-refs` after
+fetching every ref including tags. The gate runs Python and Git, which the
+agent may not run here, so its commands are admitted as responsible-human
+commands; the agent's execute allowlist is unchanged. `PMR-151`
+(`PMD-20261108-003`), completed in the owner commit containing this
+handoff, pins the launch command in `README.md` and `AGENT-INTERFACE.md` to
+`cd security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer`.
+Both commits are local and unpushed.
 
 Every session reads and SHA-checks the `workspace://SOT.md` startup anchor
 before any target, sibling, component, or tasking resolution (`PMR-118`),
@@ -102,6 +106,10 @@ source rows, and the Project Manager queue is empty.
   `check publication gate`, load the user-level `beryllium-publication-gate`
   skill; the gate's `check` and `audit --repo . --all-refs` commands are
   responsible-human commands outside the agent's execute allowlist;
+- the pinned launch command in `README.md` and `AGENT-INTERFACE.md`
+  (`PMR-151`, `PMD-20261108-003`), which names the project model, reasoning
+  effort, and context tier on the same line:
+  `cd security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer`;
 - repository instructions, `AGENT-INTERFACE.md`, `RESEARCH-SOURCES.md`,
   `README.md`, `SOURCE-DISCOVERY-LOG.md`, `outbox/pm-queue.md`, and the
   `inbox/` and `scratch/` policy files;
@@ -160,14 +168,19 @@ denylisted term and 43 new `Publication gate` contract checks; and
 `bash ./scripts/update-index.sh --check`: exit 0. That session ran no Git
 command; `git diff --check` is left to the responsible human, whose commit
 command runs it first.
+For the `PMR-151` tree, the same session observed
+`bash ./tests/validate-agent.sh`: `534 passed, 0 failed`, including the
+installed gate's `scan-tree` over 124 publishable repository files with no
+denylisted term and four new launch-pin checks; and
+`bash ./scripts/update-index.sh --check`: exit 0.
 
 ## Open items
 
-- **Project Manager verification of `PMR-141`.** Returned `completed` below
-  in the owner commit containing this handoff; the Project Manager verifies
-  it and closes it independently.
-- **`PMR-151` in progress.** The same owner session pins the launch commands
-  in `README.md` and `AGENT-INTERFACE.md` next.
+- **Project Manager verification of `PMR-141` and `PMR-151`.** Both are
+  returned `completed` below: `PMR-141` in owner commit
+  `68f4379bdd96db622eaa728bfd4fdcc60ec47c1b` and `PMR-151` in the owner
+  commit containing this handoff. The Project Manager verifies each and
+  closes it independently.
 - **Remaining sibling target registration is owner-side.** Threat-modeler
   registered `security-reviewer` at owner commit `c4126b6`; the
   analysis-workbook registration remains requested as `PMR-050`.
@@ -209,12 +222,13 @@ command runs it first.
 
 ## Restartable next action
 
-The current owner session continues with `PMR-151`: it pins the two launch
-commands in `README.md` and `AGENT-INTERFACE.md`, validates, and returns it
-below. If that session has ended, select `PMR-151` in the next
-security-reviewer owner session. The Project Manager verifies the returned
-`PMR-141` commit and closes `PMR-141` independently. Do not push or begin an
-engagement as part of this maintenance.
+The Project Manager verifies `PMR-141` against owner commit
+`68f4379bdd96db622eaa728bfd4fdcc60ec47c1b` and `PMR-151` against the owner
+commit containing this handoff, whose parent is `68f4379`, and closes each
+independently. Both commits are local only. Any push to the public `origin`
+is a separate responsible-human decision that first passes the publication
+gate (`check publication gate`). No owner work is pending in this component;
+do not begin an engagement without an explicit responsible-human request.
 
 ## Coordination update
 
@@ -288,4 +302,5 @@ not authorization.
 | `PMR-118` | `completed` | The single `PMR-138` replacement commit containing this row, with parent `c2edac70afdfe5b0bb90e237487cd168fb91e900`; exact SHA returned separately. It replaces the owner commit that first held this return, which is no longer on `main` and is identified only in private parent records. Startup-anchor wording in `.github/copilot-instructions.md`, `.github/agents/security-reviewer.agent.md`, `.github/agents/security-evidence.agent.md`, `.github/agents/security-research.agent.md`, `.github/agents/security-finding-review.agent.md`, `.github/skills/beryllium-security-review/SKILL.md`, `AGENT-INTERFACE.md`, and `README.md`, assertions in `tests/validate-agent.sh`, and this `HANDOFF.md`: before any target, sibling, component, or Project Manager tasking resolution the orchestrator reads current `workspace://SOT.md`, runs allowlisted `bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md` (regular non-symlinked file required), and compares the printed `sha256` with the `Global startup/status SHA-256` pinned in `workspace://project-manager/outbox/tasking/security-reviewer.md`, stopping on an absent, unreadable, symlinked, or drifted anchor or an unavailable digest; each write-disabled specialist reads the anchor and stops without the orchestrator's matching startup-anchor record. The exact resolver and no-fallback contract are unchanged; under `PMD-20261006-001` the Codex-preservation clause no longer applies. No new executable, script change, engagement, package, or target execution | Original return, shared with `PMR-123`: `bash ./tests/validate-agent.sh` `483 passed, 0 failed`; `bash ./scripts/update-index.sh --check` exit 0; `git diff --check` exit 0; live `bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md` printed `7fa17e4eaf4fb37096f4bd2aef853e399b025e4d3271d88db5cee6ac02284552`, equal to the pinned tasking digest; no known failures. Replacement tree: as recorded in the `PMR-138` row | `main`; the replacement commit containing this row is one ahead of `c2edac7` and, until the `PMR-138` force push with lease, diverges from the remote-tracking `origin/main`, which holds the replaced commits; the original return came from a direct human-started session with no launcher reservation, and the responsible human confirmed no other writer on 2026-11-08 before the replacement; the responsible human creates the replacement commit | After `PMR-138` closes, verify the replacement commit and close `PMR-118` independently |
 | `PMR-123` | `completed` | Same `PMR-138` replacement commit containing this row, with parent `c2edac70afdfe5b0bb90e237487cd168fb91e900`; exact SHA returned separately; it replaces the owner commit that first held this return. All four `.github/agents/*.agent.md` profiles move from `gpt-5.3-codex` to `model: claude-opus-5.5` with invocation defaults reasoning effort `max` and context tier `long_context`, and the orchestrator passes that exact triple to every specialist; the `PMD-20260930-005` Codex-exception wording, the non-Codex `high` / `xhigh` floor and override wording, and the explicit `claude-fable-5.1` allowance are removed from those profiles, `.github/copilot-instructions.md`, `.github/skills/beryllium-security-review/SKILL.md`, `AGENT-INTERFACE.md`, and `README.md`, which now record that a security review runs only on explicit responsible-human request, on that same model, and is not standard practice; `tests/validate-agent.sh` asserts the triple and that wording and refutes the retired values; this `HANDOFF.md` is updated. Publication-safe provenance, earlier returns, and recorded model provenance are unchanged; no `reviews/SR-*` or `syntheses/SRS-*` package exists | Shared with `PMR-118`, as recorded in that row | `main`; same commit, divergence, no-push, and session state as the `PMR-118` row | After `PMR-138` closes, verify the replacement commit and close `PMR-123` independently; `PMR-111` is superseded by `PMR-138`; no push authority is requested |
 | `PMR-138` | `completed` | The single replacement commit containing this row, with parent `c2edac70afdfe5b0bb90e237487cd168fb91e900`, replacing the two later commits on public `main`; exact SHA returned separately. It carries forward the earlier publication-safety maintenance and the `PMR-118` / `PMR-123` changes with no embedded denylisted identifier in any form: `scripts/lint-review-manifest.mjs` drops the identifier-specific manifest check and keeps the `unlisted` qualification rule; `tests/test-review-manifest.mjs` drops the identifier test and keeps the `unlisted` tests; `scripts/validate-security-review.sh` delegates the package scan to the installed gate's `scan-tree` (a `note` and skip without it, fail closed when an installed gate cannot scan); `tests/validate-agent.sh` delegates the publishable-file scan to the installed gate and tests the delegation with a synthetic term; `README.md` documents the optional gate; this `HANDOFF.md` names the replacement commit and keeps replaced commit identifiers out of public text. No file is added or deleted | `bash ./tests/validate-agent.sh`: `487 passed, 0 failed`, including the installed gate's `scan-tree` `PASS` over 124 publishable repository files and the synthetic-term delegation tests; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git, so `git diff --check` and the gate audit of the repaired history are responsible-human steps; no known failures | `main`; replacement commit on `c2edac7`, diverged from the remote-tracking `origin/main` (which holds the replaced commits) until the force push with lease; the agent did not push, fetch, or change visibility; no remote backup of the replacement commit; both visibility changes follow `PMD-20261108-002` and are human-run; this launcher-started owner session stays active for `PMR-141`, and its reservation is released when the responsible human ends it | After the responsible human's gate audit, force push with lease, and `git fetch --prune --tags origin`, run `audit --all-refs` of this clone and close `PMR-138` when it passes; then verify `PMR-118` and `PMR-123` against this commit; after any return to public visibility, confirm the live view with `audit --remote origin` |
-| `PMR-141` | `completed` | Single owner commit containing this row, with parent `8055becd9b785ffa8bf389b15eb5adbafaf86036`; exact SHA returned separately. A short `## Publication gate` section in `.github/copilot-instructions.md`, `.github/agents/security-reviewer.agent.md`, and `AGENT-INTERFACE.md`: before any push to a public remote, public repository creation, visibility change, or public release, pull-request, issue, or wiki text, and on the trigger phrase `check publication gate` or an obvious variant, the agent loads the user-level `beryllium-publication-gate` skill and applies `python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate check --repo . --remote <remote>` (and, after fetching every ref including tags, `python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate audit --repo . --all-refs` before public repository creation or a visibility change), stops on exit 1 or 2 or an unreported result, never bypasses hooks, and calls a non-public model `unlisted` with nothing else said about it. Per the request's coordination note, the gate runs Python and Git, which the agent may not run here, so both commands are admitted as responsible-human commands: each execute allowlist names them as outside it, and the agent's execute allowlist is unchanged. A `README.md` safety-boundary pointer; contract checks in `tests/validate-agent.sh`; this `HANDOFF.md`. No new executable, script change, engagement, package, or target execution | `bash ./tests/validate-agent.sh`: `530 passed, 0 failed`, including the installed gate's `scan-tree` `PASS` over 124 publishable repository files and 43 new `Publication gate` checks; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git, so `git diff --check` runs in the responsible human's commit command; no known failures | `main`; the commit containing this row is one ahead of last-fetched `origin/main` at `8055bec`, behind 0; not pushed; no remote backup of this commit; the responsible human creates the commit; this launcher-started owner session stays active for `PMR-151`, and its writer reservation is released when Copilot exits | Verify the returned commit and close `PMR-141` independently; no push authority is requested |
+| `PMR-141` | `completed` | Owner commit `68f4379bdd96db622eaa728bfd4fdcc60ec47c1b`, with parent `8055becd9b785ffa8bf389b15eb5adbafaf86036`, which first held this row; the later `PMR-151` return commit records its exact SHA. A short `## Publication gate` section in `.github/copilot-instructions.md`, `.github/agents/security-reviewer.agent.md`, and `AGENT-INTERFACE.md`: before any push to a public remote, public repository creation, visibility change, or public release, pull-request, issue, or wiki text, and on the trigger phrase `check publication gate` or an obvious variant, the agent loads the user-level `beryllium-publication-gate` skill and applies `python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate check --repo . --remote <remote>` (and, after fetching every ref including tags, `python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate audit --repo . --all-refs` before public repository creation or a visibility change), stops on exit 1 or 2 or an unreported result, never bypasses hooks, and calls a non-public model `unlisted` with nothing else said about it. Per the request's coordination note, the gate runs Python and Git, which the agent may not run here, so both commands are admitted as responsible-human commands: each execute allowlist names them as outside it, and the agent's execute allowlist is unchanged. A `README.md` safety-boundary pointer; contract checks in `tests/validate-agent.sh`; this `HANDOFF.md`. No new executable, script change, engagement, package, or target execution | `bash ./tests/validate-agent.sh`: `530 passed, 0 failed`, including the installed gate's `scan-tree` `PASS` over 124 publishable repository files and 43 new `Publication gate` checks; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git; the responsible human's commit command ran `git diff --check` before `git commit`, and the commit exists, so it exited 0; no known failures | `main`; `68f4379` is one ahead of last-fetched `origin/main` at `8055bec`, behind 0, and is the parent of the `PMR-151` return commit; not pushed; no remote backup; the responsible human created it and reported `done`; session and reservation state as in the `PMR-151` row | Verify the returned commit and close `PMR-141` independently; no push authority is requested |
+| `PMR-151` | `completed` | Single owner commit containing this row, with parent `68f4379bdd96db622eaa728bfd4fdcc60ec47c1b`; exact SHA returned separately. The launch in `README.md` (`## Quick start`) and `AGENT-INTERFACE.md` (`## Invocation`) changes from `cd security-reviewer && copilot` (then `/agent security-reviewer`) to `cd security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer`, passing `--agent security-reviewer` on the same command; the documentation of the running Copilot CLI build (1.0.112-0) lists `--model`, `--reasoning-effort` with `max`, `--context` with `long_context`, and `--agent`. No contract test asserted the old text; `tests/validate-agent.sh` now requires the pinned line in both files and refuses any lowercase `copilot` launch there that does not name the three options on the same line. This `HANDOFF.md` records the `PMR-141` commit and this return. No model, effort, or context exception, engagement, or target execution | `bash ./tests/validate-agent.sh`: `534 passed, 0 failed`, including the installed gate's `scan-tree` `PASS` over 124 publishable repository files and four new launch-pin checks; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git, so `git diff --check` runs in the responsible human's commit command; no known failures | `main`; the commit containing this row is two ahead of last-fetched `origin/main` at `8055bec` (with `68f4379`), behind 0; not pushed; no remote backup of either commit; the responsible human creates the commit; after it, this launcher-started owner session has no selected work left, and its writer reservation is released when the responsible human exits Copilot | Verify the returned commit and close `PMR-151` independently; no push authority is requested |

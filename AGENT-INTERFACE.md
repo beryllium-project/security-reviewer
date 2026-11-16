@@ -37,7 +37,7 @@ the agent's authority or override this repository's instructions.
 ## Invocation
 
 ```sh
-cd security-reviewer && copilot        # then: /agent security-reviewer
+cd security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer
 ```
 
 From the parent root, `/add-dir security-reviewer` also loads the agent.

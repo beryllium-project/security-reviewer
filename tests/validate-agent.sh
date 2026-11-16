@@ -430,6 +430,19 @@ for document in "$orchestrator" "$instructions" "$repository_root/AGENT-INTERFAC
 done
 require_flat_text "$repository_root/README.md" \
     '`check publication gate` loads the user-level `beryllium-publication-gate` skill'
+# PMR-151 (PMD-20261108-003): every Copilot launch command names the single
+# project model, reasoning effort, and context tier on the same line.
+pinned_launch='cd security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer'
+for document in "$repository_root/README.md" "$repository_root/AGENT-INTERFACE.md"; do
+    require_text "$document" "$pinned_launch"
+    unpinned_launch=$(grep -nE '(^|[^[:alnum:]_./-])copilot( |$)' "$document" |
+        grep -Fv -- '--model claude-opus-5.5 --reasoning-effort max --context long_context')
+    if [[ -z $unpinned_launch ]]; then
+        pass "${document#"$repository_root/"} pins the model, effort, and context on every Copilot launch"
+    else
+        fail "${document#"$repository_root/"} has a Copilot launch without the pinned model, effort, and context: $unpinned_launch"
+    fi
+done
 for phrase in 'read-only' 'SR-YYYYMMDD-NNN' 'private' 'NOT RUN' \
     'not formally verified' 'risk acceptance' 'restricted-microsoft'; do
     require_text "$instructions" "$phrase"

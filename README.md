@@ -155,7 +155,7 @@ security-reviewer/
 Start an engagement:
 
 ```sh
-cd security-reviewer && copilot        # then: /agent security-reviewer
+cd security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer
 ```
 
 Inside the agent, `check Project Manager tasking` runs the exact fail-closed
