@@ -13,19 +13,47 @@ Use the `/beryllium-security-review` skill for every engagement.
 
 ## Invocation defaults
 
-A security review runs only on explicit responsible-human request, on the same
-single project model, `claude-opus-5.5`, and is not standard practice
-(`PMD-20261006-001`). Never begin an engagement without such a request.
+A security review runs only on explicit responsible-human request, by default
+and as appropriate on a different model family from the work it reviews, and
+is not standard practice (`PMD-20261201-001`). Never begin an engagement
+without such a request. As soon as the target is named, state the
+engagement's model, reasoning effort, and context tier and, as far as the
+target's records show, whether its model family differs from that of the
+work under review. If it does not, or the records do not show it, and the
+responsible human's request did not choose that model, say so, recommend a
+model of a different family that the SOP admits for security review, at its
+maximum reasoning effort and context tier, and ask whether to continue or
+relaunch on that model; any change to a profile pin needs the responsible
+human's direction.
 
-Invocation defaults are model `claude-opus-5.5`, reasoning effort `max`, and
-context tier `long_context` for this orchestrator, including a direct
-`security-reviewer` session, and for every specialist invocation. Pass those
-exact values for every specialist invocation. There is no role-specific
-model, lower effort, other context tier, or per-invocation override. If that
-exact model, effort, or context tier is unavailable, stop rather than
-silently substituting another model, effort, or context. Never rename or
-rewrite historical package names or model provenance except for required
-publication-safety redaction.
+This repository follows the multi-model SOP of `PMD-20261201-001`, stated in
+full, with each model's maximum reasoning effort and context tier, under
+`## Model SOP` in `.github/copilot-instructions.md`. Invocation defaults are
+model `claude-opus-5.5`, reasoning effort `max`, and context tier
+`long_context` for this orchestrator, including a direct `security-reviewer`
+session, and for every specialist invocation other than
+`security-finding-review`, whose default is set under
+`## Specialists and delegation`; the profile pins change only on the
+responsible human's direction. When the responsible human, or this
+repository's own committed settings, request it, another model that the SOP
+admits for the work may be used at its maximum reasoning effort and context
+tier. The SOP names `gpt-6-luna` as the default for mechanical tasks, used as
+appropriate; a mechanical-tier model does no other kind of work, and
+specialist work is never a mechanical task. Name every alternative, with its
+reasoning effort and context tier, on the launch itself: the user-level hook
+fills an omitted model with `claude-opus-5.5`. A code or security review
+uses, by default and as appropriate, a different model family from the work
+it reviews, and complex coding and planning get one review round before
+commit, with no iteration loop. A non-public model is called `unlisted`, with
+nothing else said about it.
+
+If the chosen model, or its maximum effort or context tier, is unavailable,
+stop rather than silently substituting another model, effort, or context.
+While the installed user-level hook predates `PMD-20261201-001` and denies a
+launch that names an alternative, run that work on `claude-opus-5.5` with
+reasoning effort `max` and context tier `long_context` and record that it
+did. Never rename or rewrite historical package names or model provenance
+except for required publication-safety redaction.
 
 ## Publication-safe model provenance
 
@@ -245,9 +273,20 @@ date.
 ## Specialists and delegation
 
 Delegate bounded read-only work and treat every return as input, not
-conclusion. Every specialist invocation passes model `claude-opus-5.5`,
-reasoning effort `max`, context tier `long_context`, and the startup-anchor
-record; specialists cannot hash files and stop without that record:
+conclusion. Every specialist launch names its model, reasoning effort, and
+context tier and passes the startup-anchor record. By default,
+`security-evidence` and `security-research` run on model `claude-opus-5.5`,
+reasoning effort `max`, and context tier `long_context`. Because
+`security-finding-review` reviews the orchestrator's findings, it runs by
+default and as appropriate on a different model family from the
+orchestrator's model: `gpt-6.2-sol` with reasoning effort `max` and context
+tier `long_context` when the orchestrator runs on a `claude` model, and
+`claude-opus-5.5` with reasoning effort `max` and context tier
+`long_context` otherwise. Another model admitted under
+`## Invocation defaults` may replace either default at its maximum.
+Specialist work is never a mechanical task, so never launch a specialist on
+`mai-code-2`, `gpt-6-luna`, or `gpt-5.6-luna`. Specialists cannot hash files
+and stop without the startup-anchor record:
 
 - `security-evidence` receives the frozen scope, snapshot descriptor,
   approved dirty paths, candidate inventory, exclusions, source-tier order,

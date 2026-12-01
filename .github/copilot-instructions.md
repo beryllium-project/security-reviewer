@@ -30,18 +30,86 @@ in the parent workspace.
 Use `/agent security-reviewer` for user-facing work. The orchestrator must use
 the `/beryllium-security-review` skill for every engagement.
 
-A security review runs only on explicit responsible-human request, on the same
-single project model, `claude-opus-5.5`, and is not standard practice
-(`PMD-20261006-001`). Never begin an engagement without such a request.
+A security review runs only on explicit responsible-human request, by default
+and as appropriate on a different model family from the work it reviews, and
+is not standard practice (`PMD-20261201-001`). Never begin an engagement
+without such a request.
 
-All four profiles, including a direct `security-reviewer` session and each
-specialist invocation, use model `claude-opus-5.5` with reasoning effort `max`
-and context tier `long_context`. There is no role-specific model, lower
-effort, other context tier, or per-invocation override. If that exact model,
-effort, or context tier is unavailable, stop rather than silently
-substituting another model, effort, or context. Historical package names and
-model provenance remain unchanged except for required publication-safety
-redaction.
+## Model SOP
+
+This repository follows the multi-model SOP of `PMD-20261201-001`, which
+supersedes the one-model rule of `PMD-20261006-001`.
+
+By default, all four profiles keep `model: claude-opus-5.5`, and a direct
+`security-reviewer` session and every specialist invocation other than
+`security-finding-review` use model `claude-opus-5.5` with reasoning effort
+`max` and context tier `long_context`; the review rule below sets the
+finding review's default. The default and the profile pins change only on
+the responsible human's direction.
+
+When the responsible human, or this repository's own committed settings,
+request it, harness, coding, review, security review, architecture, planning,
+and design work may use `claude-fable-5.2`, `claude-fable-5.1`,
+`gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`, or `gemini-4-neon`. Mechanical
+tasks (bounded, low-judgment work whose result is checked by inspection or a
+test, such as exact recorded edits, renames, formatting, searches, or running
+a fixed command and reporting its output) may use `mai-code-2`, `gpt-6-luna`,
+or `gpt-5.6-luna`; `gpt-6-luna` is their default, used as appropriate, and
+the default model may still do them. A mechanical-tier model does no other
+kind of work, and specialist work in an engagement is never a mechanical
+task. A non-public model is called `unlisted`, with nothing else said about
+it.
+
+Every model runs at the maximum reasoning effort and context tier that
+`PMD-20261201-001` lists for it (Copilot CLI 1.0.118-3):
+
+| Model | Reasoning effort | Context tier |
+| --- | --- | --- |
+| `claude-opus-5.5` | `max` | `long_context` |
+| `claude-fable-5.2` | `max` | `default` |
+| `claude-fable-5.1` | `max` | `long_context` |
+| `gpt-6.2-sol` | `max` | `long_context` |
+| `gpt-5.6-sol` | `max` | `long_context` |
+| `gpt-6.2-astra` | `max` | `long_context` |
+| `gemini-4-neon` | `xhigh` | `long_context` |
+| `mai-code-2` | `max` | `default` |
+| `gpt-6-luna` | `max` | `long_context` |
+| `gpt-5.6-luna` | `max` | `long_context` |
+
+Name every alternative, with that reasoning effort and context tier, on the
+launch itself: the user-level hook fills an omitted model with
+`claude-opus-5.5`, so a model chosen only by an agent profile or a
+`/subagents` preference is replaced.
+
+A code or security review uses, by default and as appropriate, a model that
+`PMD-20261201-001` admits for review, of a different model family from the
+work it reviews; a family is the vendor line that the model identifier's
+first segment names, such as `claude` or `gpt`. Complex coding and planning,
+such as a script, hook, or test change or a new policy record, get one review
+round before commit, with no iteration loop; routine reconciliation, record
+keeping, and mechanical work do not. Findings are fixed or recorded, and a
+review grants no gate.
+
+Inside an engagement, the orchestrator checks its own model family against
+the work under review as the orchestrator profile and the skill direct.
+`security-finding-review`, which reviews the orchestrator's findings, runs by
+default on `gpt-6.2-sol` with reasoning effort `max` and context tier
+`long_context` when the orchestrator runs on a `claude` model, and on
+`claude-opus-5.5` with reasoning effort `max` and context tier `long_context`
+otherwise. The `code-review`, `research`, and `security-review` agent types
+follow the user's `/subagents` settings; where those require
+`claude-opus-5.5`, a different-family review uses another agent type with an
+explicit model.
+
+If the chosen model, or its maximum effort or context tier, is unavailable,
+stop rather than silently substituting another model, effort, or context.
+While the installed user-level hook predates `PMD-20261201-001`, it denies a
+launch that names an alternative; run that work on `claude-opus-5.5` with
+reasoning effort `max` and context tier `long_context` and say so where it is
+recorded. That is the record's transition rule, not a substitution.
+
+Historical package names and model provenance remain unchanged except for
+required publication-safety redaction.
 
 ## Publication-safe model provenance
 

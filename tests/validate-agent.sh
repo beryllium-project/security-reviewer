@@ -71,6 +71,14 @@ require_flat_text() {
     fi
 }
 
+refute_flat_text() {
+    if [[ -f $1 ]] && tr '\n' ' ' <"$1" | grep -Fq -- "$2"; then
+        fail "${1#"$repository_root/"} must not state across line wraps: $2"
+    else
+        pass "${1#"$repository_root/"} does not state across line wraps: $2"
+    fi
+}
+
 require_pattern() {
     if [[ -f $1 ]] && grep -Eq -- "$2" "$1"; then
         pass "${1#"$repository_root/"} matches: $2"
@@ -293,7 +301,11 @@ require_flat_text "$orchestrator" 'reasoning effort `max`'
 require_flat_text "$orchestrator" 'context tier `long_context`'
 require_flat_text "$orchestrator" 'direct `security-reviewer` session'
 require_flat_text "$orchestrator" \
-    'Every specialist invocation passes model `claude-opus-5.5`, reasoning effort `max`, context tier `long_context`, and the startup-anchor record'
+    'Every specialist launch names its model, reasoning effort, and context tier and passes the startup-anchor record.'
+require_flat_text "$orchestrator" \
+    'By default, `security-evidence` and `security-research` run on model `claude-opus-5.5`, reasoning effort `max`, and context tier `long_context`.'
+require_flat_text "$orchestrator" \
+    'it runs by default and as appropriate on a different model family from the'
 require_before "$orchestrator" '^## Workspace startup anchor$' \
     '^## Project Manager startup discovery$'
 for tool in read search execute edit agent web ask_user; do
@@ -316,6 +328,8 @@ for specialist in security-evidence security-research security-finding-review; d
     require_flat_text "$agent" \
         'Before resolving any target, sibling, or component path, read the current `workspace://SOT.md`'
     require_flat_text "$agent" 'startup-anchor record'
+    require_flat_text "$agent" \
+        'If exposed invocation metadata shows a model that the SOP does not admit, or a mechanical-tier model,'
     require_before "$agent" '^## Workspace startup anchor$' '^## Required input$'
     refute_pattern "$agent" '"edit"'
     refute_pattern "$agent" '"execute"'
@@ -332,6 +346,8 @@ require_flat_text "$repository_root/.github/agents/security-research.agent.md" \
     'never place it in a public query'
 refute_pattern "$repository_root/.github/agents/security-evidence.agent.md" '"web"'
 refute_pattern "$repository_root/.github/agents/security-finding-review.agent.md" '"web"'
+require_flat_text "$repository_root/.github/agents/security-finding-review.agent.md" \
+    'the orchestrator by default and as appropriate names a model of a different family from its own'
 
 instructions=$repository_root/.github/copilot-instructions.md
 skill=$repository_root/.github/skills/beryllium-security-review/SKILL.md
@@ -350,24 +366,84 @@ for document in "${policy_documents[@]}"; do
     require_flat_text "$document" '`claude-opus-5.5`'
     require_flat_text "$document" 'reasoning effort `max`'
     require_flat_text "$document" 'context tier `long_context`'
-    require_flat_text "$document" \
-        'There is no role-specific model, lower effort, other context tier, or per-invocation override.'
+    require_flat_text "$document" '`PMD-20261201-001`'
     require_flat_text "$document" \
         'stop rather than silently substituting another model, effort, or context'
     require_flat_text "$document" 'non-public model codenames'
     require_flat_text "$document" '`unlisted`'
     require_flat_text "$document" 'workspace://SOT.md'
     require_flat_text "$document" 'hash-file workspace SOT.md'
-    for retired in 'gpt-5\.3-codex' '[Cc]odex' 'xhigh' 'claude-fable' \
-        'context tier `default`' 'minimum is `high`'; do
+    # PMR-174 (PMD-20261201-001) retires the one-model wording; the SOP now
+    # admits the `claude-fable` models, `gemini-4-neon` at `xhigh`, and the
+    # `default` context tier where it is a model's maximum.
+    for retired in 'single project model' 'role-specific model' \
+        'per-invocation override' 'shows another value'; do
+        refute_flat_text "$document" "$retired"
+    done
+    for retired in 'gpt-5\.3-codex' '[Cc]odex' 'minimum is `high`'; do
         refute_pattern "$document" "$retired"
     done
+    if [[ $document != "$instructions" ]]; then
+        require_flat_text "$document" \
+            '`## Model SOP` in `.github/copilot-instructions.md`'
+    fi
 done
 for document in "$orchestrator" "$instructions" "$skill" \
     "$repository_root/README.md" "$repository_root/AGENT-INTERFACE.md"; do
     require_flat_text "$document" 'runs only on explicit responsible-human request'
     require_flat_text "$document" 'is not standard practice'
+    for phrase in \
+        'by default and as appropriate on a different model family from the work it reviews' \
+        'fills an omitted model with `claude-opus-5.5`' \
+        'A code or security review uses, by default and as appropriate,' \
+        'one review round before commit, with no iteration loop' \
+        'is never a mechanical task' \
+        'A non-public model is called `unlisted`, with nothing else said about it.'; do
+        require_flat_text "$document" "$phrase"
+    done
+    if [[ $document != "$instructions" ]]; then
+        require_flat_text "$document" \
+            '`gpt-6-luna` as the default for mechanical tasks'
+    fi
 done
+# PMR-174: the canonical SOP lists each admitted model at its recorded maximum.
+require_pattern "$instructions" '^## Model SOP$'
+for row in \
+    '| `claude-opus-5.5` | `max` | `long_context` |' \
+    '| `claude-fable-5.2` | `max` | `default` |' \
+    '| `claude-fable-5.1` | `max` | `long_context` |' \
+    '| `gpt-6.2-sol` | `max` | `long_context` |' \
+    '| `gpt-5.6-sol` | `max` | `long_context` |' \
+    '| `gpt-6.2-astra` | `max` | `long_context` |' \
+    '| `gemini-4-neon` | `xhigh` | `long_context` |' \
+    '| `mai-code-2` | `max` | `default` |' \
+    '| `gpt-6-luna` | `max` | `long_context` |' \
+    '| `gpt-5.6-luna` | `max` | `long_context` |'; do
+    require_text "$instructions" "$row"
+done
+require_flat_text "$instructions" '`gpt-6-luna` is their default, used as appropriate'
+require_flat_text "$instructions" 'A mechanical-tier model does no other kind of work'
+require_flat_text "$instructions" \
+    'a different-family review uses another agent type with an explicit model'
+for document in "$orchestrator" "$instructions" "$skill" \
+    "$repository_root/.github/agents/security-finding-review.agent.md"; do
+    require_flat_text "$document" \
+        '`gpt-6.2-sol` with reasoning effort `max` and context tier `long_context` when'
+done
+for document in "$orchestrator" "$instructions" "$skill"; do
+    require_flat_text "$document" \
+        'While the installed user-level hook predates `PMD-20261201-001`'
+    require_flat_text "$document" \
+        'run that work on `claude-opus-5.5` with reasoning effort `max` and context tier `long_context`'
+done
+for document in "$orchestrator" "$skill"; do
+    require_flat_text "$document" 'As soon as the target is named, state the'
+    require_flat_text "$document" \
+        'ask whether to continue or relaunch on that model'
+    require_flat_text "$document" \
+        'never launch a specialist on `mai-code-2`, `gpt-6-luna`, or `gpt-5.6-luna`'
+done
+require_text "$skill" 'Engagement model and family check:'
 for document in "$orchestrator" "$instructions" "$skill"; do
     require_text "$document" \
         'bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md'
@@ -383,7 +459,9 @@ require_before "$instructions" '^## Workspace startup anchor$' \
 require_before "$skill" '^## Startup workspace anchor$' \
     '^## Startup Project Manager tasking discovery$'
 require_flat_text "$skill" \
-    'with model `claude-opus-5.5`, reasoning effort `max`, and context tier `long_context`, and pass the startup-anchor record'
+    'with its model, reasoning effort, and context tier named on the launch (by default model `claude-opus-5.5`, reasoning effort `max`, and context tier `long_context`, except as Phase 9 sets for the finding review), and pass the startup-anchor record'
+require_flat_text "$skill" \
+    'launch it by default and as appropriate on a different model family from the orchestrator'
 pm_tasking_command='bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .'
 for document in "$orchestrator" "$instructions" "$skill" \
     "$repository_root/README.md" "$repository_root/AGENT-INTERFACE.md" \
@@ -430,8 +508,9 @@ for document in "$orchestrator" "$instructions" "$repository_root/AGENT-INTERFAC
 done
 require_flat_text "$repository_root/README.md" \
     '`check publication gate` loads the user-level `beryllium-publication-gate` skill'
-# PMR-151 (PMD-20261108-003): every Copilot launch command names the single
-# project model, reasoning effort, and context tier on the same line.
+# PMR-151 (PMD-20261108-003, kept by PMD-20261201-001): every Copilot launch
+# command names the default model, reasoning effort, and context tier on the
+# same line.
 pinned_launch='cd security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer'
 for document in "$repository_root/README.md" "$repository_root/AGENT-INTERFACE.md"; do
     require_text "$document" "$pinned_launch"

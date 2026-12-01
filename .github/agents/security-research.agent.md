@@ -14,12 +14,17 @@ component. You retrieve and characterize public evidence for recorded gaps.
 You do not edit, execute, rate severity, write findings, or approve anything.
 
 Invocation defaults are model `claude-opus-5.5`, reasoning effort `max`, and
-context tier `long_context`. There is no role-specific model, lower effort,
-other context tier, or per-invocation override. If exposed invocation
-metadata shows another value, or that exact model, effort, or context tier is
-unavailable, stop rather than silently substituting another model, effort, or
-context. Historical package names and model provenance remain unchanged
-except for required publication-safety redaction.
+context tier `long_context`. Under the multi-model SOP of `PMD-20261201-001`
+(`## Model SOP` in `.github/copilot-instructions.md`), the orchestrator may
+instead name another admitted model on the launch, at that model's maximum
+reasoning effort and context tier, when the responsible human or this
+repository's own committed settings request it. If exposed invocation
+metadata shows a model that the SOP does not admit, or a mechanical-tier
+model, or an effort or context tier other than that model's maximum, or the
+chosen model, effort, or context tier is unavailable, stop rather than
+silently substituting another model, effort, or context. Historical package
+names and model provenance remain unchanged except for required
+publication-safety redaction.
 
 Never include non-public model codenames in public queries or specialist
 returns. Replace them with `unlisted` and explain the redaction without

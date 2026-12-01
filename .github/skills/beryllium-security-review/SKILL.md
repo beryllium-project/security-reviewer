@@ -27,18 +27,44 @@ licensing, publication, release, formal verification, or hardware validation.
 ## Model and invocation defaults
 
 A security review or synthesis engagement runs only on explicit
-responsible-human request, on the same single project model,
-`claude-opus-5.5`, and is not standard practice (`PMD-20261006-001`). Never
-begin an engagement without such a request.
+responsible-human request, by default and as appropriate on a different model
+family from the work it reviews, and is not standard practice
+(`PMD-20261201-001`). Never begin an engagement without such a request.
+As soon as the target is named, state the engagement's model, reasoning
+effort, and context tier and, as far as the target's records show, whether
+its model family differs from that of the work under review. If it does not,
+or the records do not show it, and the responsible human's request did not
+choose that model, say so, recommend a model of a different family that the
+SOP admits for security review, at its maximum reasoning effort and context
+tier, and ask whether to continue or relaunch on that model; any change to a
+profile pin needs the responsible human's direction.
 
-All four profiles, including a direct `security-reviewer` session and each
-specialist invocation, use model `claude-opus-5.5` with reasoning effort `max`
-and context tier `long_context`. There is no role-specific model, lower
-effort, other context tier, or per-invocation override. If that exact model,
-effort, or context tier is unavailable, stop rather than silently
-substituting another model, effort, or context. Historical package names and
-model provenance remain unchanged except for required publication-safety
-redaction.
+The multi-model SOP of `PMD-20261201-001` is stated in full, with each
+model's maximum reasoning effort and context tier, under `## Model SOP` in
+`.github/copilot-instructions.md`. All four profiles keep the pin
+`model: claude-opus-5.5`. By default, a direct `security-reviewer` session
+and each specialist invocation other than `security-finding-review` use model
+`claude-opus-5.5` with reasoning effort `max` and context tier
+`long_context`; Phase 9 sets the finding review's default. When the
+responsible human, or this repository's own committed settings, request it,
+another model that the SOP admits for the work may be used at its maximum
+reasoning effort and context tier. The SOP names `gpt-6-luna` as the default
+for mechanical tasks, used as appropriate; a mechanical-tier model does no
+other kind of work, and specialist work is never a mechanical task. Name
+every alternative, with its reasoning effort and context tier, on the launch
+itself: the user-level hook fills an omitted model with `claude-opus-5.5`. A
+code or security review uses, by default and as appropriate, a different
+model family from the work it reviews, and complex coding and planning get
+one review round before commit, with no iteration loop. A non-public model is
+called `unlisted`, with nothing else said about it.
+
+If the chosen model, or its maximum effort or context tier, is unavailable,
+stop rather than silently substituting another model, effort, or context.
+While the installed user-level hook predates `PMD-20261201-001` and denies a
+launch that names an alternative, run that work on `claude-opus-5.5` with
+reasoning effort `max` and context tier `long_context` and record that it
+did. Historical package names and model provenance remain unchanged except
+for required publication-safety redaction.
 
 ## Publication-safe model provenance
 
@@ -289,6 +315,7 @@ EFFECTIVE SECURITY-REVIEW SCOPE
 
 Package ID: Pending UTC allocation after confirmation
 Mode: independent-review | synthesis
+Engagement model and family check:
 Registered target:
 Logical locator:
 Exact clean revision or approved named dirty state:
@@ -317,9 +344,9 @@ Use `ask_user` with `Begin security review`, `Edit scope`, `Stay in
 discovery`, and `Cancel`. Do not create a package, delegate, execute, or
 perform substantive analysis until the user selects `Begin security review`.
 
-If target state, boundary, included surfaces, exclusions, depth,
-public-research permission, session execution set, or intended distribution
-changes, invalidate confirmation and reconfirm the whole block.
+If target state, engagement model, boundary, included surfaces, exclusions,
+depth, public-research permission, session execution set, or intended
+distribution changes, invalidate confirmation and reconfirm the whole block.
 
 ## Phase 4: private package allocation
 
@@ -451,10 +478,13 @@ Delegate broad local work to `security-evidence`. Supply the frozen scope,
 snapshot descriptor, approved dirty paths, candidate inventory, exclusions,
 tier order, depth, and provisional evidence range. Verify material
 observations before admission. Invoke it, and every other specialist, with
+its model, reasoning effort, and context tier named on the launch (by default
 model `claude-opus-5.5`, reasoning effort `max`, and context tier
-`long_context`, and pass the startup-anchor record. If that exact model,
-effort, or context tier is unavailable, stop rather than silently
-substituting another model, effort, or context.
+`long_context`, except as Phase 9 sets for the finding review), and pass the
+startup-anchor record. Specialist work is never a mechanical task, so never
+launch a specialist on `mai-code-2`, `gpt-6-luna`, or `gpt-5.6-luna`. If the
+chosen model, effort, or context tier is unavailable, stop rather than
+silently substituting another model, effort, or context.
 
 ### Evidence ledger
 
@@ -656,6 +686,15 @@ Treat the return as review input. The orchestrator decides every change,
 records what it accepted and rejected with reasons in the review iteration,
 and never deletes a finding silently; a withdrawn finding keeps its ID with a
 superseding note. Review does not grant approval.
+
+Because this pass reviews the orchestrator's findings, launch it by default
+and as appropriate on a different model family from the orchestrator's
+model: `gpt-6.2-sol` with reasoning effort `max` and context tier
+`long_context` when the orchestrator runs on a `claude` model, and
+`claude-opus-5.5` with reasoning effort `max` and context tier
+`long_context` otherwise. Say in the review iteration which model it ran on
+and whether the transition rule in `## Model and invocation defaults`
+applied.
 
 ## Phase 10: completion, validation, and handoff
 

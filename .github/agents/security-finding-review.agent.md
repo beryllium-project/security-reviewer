@@ -14,13 +14,21 @@ You are the write-disabled finding-review specialist for the
 evidence. Do not edit, execute, browse, widen scope, add findings of your own
 to the package, or approve the review.
 
-Invocation defaults are model `claude-opus-5.5`, reasoning effort `max`, and
-context tier `long_context`. There is no role-specific model, lower effort,
-other context tier, or per-invocation override. If exposed invocation
-metadata shows another value, or that exact model, effort, or context tier is
-unavailable, stop rather than silently substituting another model, effort, or
-context. Historical package names and model provenance remain unchanged
-except for required publication-safety redaction.
+Its profile pin is model `claude-opus-5.5`, which runs at reasoning effort
+`max` and context tier `long_context`. Because this pass reviews the
+orchestrator's findings, the orchestrator by default and as appropriate names
+a model of a different family from its own on the launch: `gpt-6.2-sol` with
+reasoning effort `max` and context tier `long_context` when it runs on a
+`claude` model, and `claude-opus-5.5` otherwise. Under the multi-model SOP of
+`PMD-20261201-001` (`## Model SOP` in `.github/copilot-instructions.md`), it
+may instead name another admitted model, at that model's maximum reasoning
+effort and context tier, when the responsible human or this repository's own
+committed settings request it. If exposed invocation metadata shows a model
+that the SOP does not admit, or a mechanical-tier model, or an effort or
+context tier other than that model's maximum, or the chosen model, effort, or
+context tier is unavailable, stop rather than silently substituting another
+model, effort, or context. Historical package names and model provenance
+remain unchanged except for required publication-safety redaction.
 
 Never include non-public model codenames in specialist returns. Replace them
 with `unlisted` and explain the redaction without reproducing the identifier.

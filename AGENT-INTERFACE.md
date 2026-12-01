@@ -43,17 +43,32 @@ cd security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max -
 From the parent root, `/add-dir security-reviewer` also loads the agent.
 `security-reviewer` is the only user-invocable profile. It must use
 `/beryllium-security-review` for every engagement. A security review runs
-only on explicit responsible-human request, on the same single project model,
-`claude-opus-5.5`, and is not standard practice (`PMD-20261006-001`); the
-orchestrator never begins an engagement without such a request.
+only on explicit responsible-human request, by default and as appropriate on
+a different model family from the work it reviews, and is not standard
+practice (`PMD-20261201-001`); the orchestrator never begins an engagement
+without such a request.
 
-The orchestrator, including a direct `security-reviewer` session, and its
-three specialists use model `claude-opus-5.5` with reasoning effort `max` and
-context tier `long_context`. There is no role-specific model, lower effort,
-other context tier, or per-invocation override. If that exact model, effort,
-or context tier is unavailable, stop rather than silently substituting
-another model, effort, or context. Historical package names and model
-provenance remain unchanged except for required publication-safety redaction.
+Model use follows the multi-model SOP of `PMD-20261201-001`, stated in full
+under `## Model SOP` in `.github/copilot-instructions.md`. All four profiles
+keep the pin `model: claude-opus-5.5`. By default the orchestrator, including
+a direct `security-reviewer` session, and the `security-evidence` and
+`security-research` specialists use model `claude-opus-5.5` with reasoning
+effort `max` and context tier `long_context`; `security-finding-review`,
+which reviews the orchestrator's findings, defaults to a different model
+family from the orchestrator's. When the responsible human, or this
+repository's own committed settings, request it, work may use another model
+that the record admits for that work, at that model's maximum reasoning
+effort and context tier. The SOP names `gpt-6-luna` as the default for
+mechanical tasks, used as appropriate; specialist work is never a mechanical
+task. Each alternative is named on the launch itself, because the user-level
+hook fills an omitted model with `claude-opus-5.5`. A code or security review
+uses, by default and as appropriate, a different model family from the work
+it reviews, and complex coding and planning get one review round before
+commit, with no iteration loop. A non-public model is called `unlisted`, with
+nothing else said about it. If the chosen model, effort, or context tier is
+unavailable, stop rather than silently substituting another model, effort, or
+context. Historical package names and model provenance remain unchanged
+except for required publication-safety redaction.
 
 Never write non-public model codenames to repository files, package artifacts,
 generated indexes, commit messages, branch or tag names, release notes, public
