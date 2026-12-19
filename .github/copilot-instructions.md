@@ -50,7 +50,8 @@ the responsible human's direction.
 When the responsible human, or this repository's own committed settings,
 request it, harness, coding, review, security review, architecture, planning,
 and design work may use `claude-fable-5.2`, `claude-fable-5.1`,
-`gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`, or `gemini-4-neon`. Mechanical
+`gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`, `gpt-6.3-astra`, or
+`gemini-4-neon`. Mechanical
 tasks (bounded, low-judgment work whose result is checked by inspection or a
 test, such as exact recorded edits, renames, formatting, searches, or running
 a fixed command and reporting its output) may use `mai-code-2`, `gpt-6-luna`,
@@ -61,7 +62,8 @@ task. A non-public model is called `unlisted`, with nothing else said about
 it.
 
 Every model runs at the maximum reasoning effort and context tier that
-`PMD-20261201-001` lists for it (Copilot CLI 1.0.118-3):
+`PMD-20261201-001` lists for it (Copilot CLI 1.0.118-3, with `gpt-6.3-astra`
+from CLI 1.0.129-5):
 
 | Model | Reasoning effort | Context tier |
 | --- | --- | --- |
@@ -71,6 +73,7 @@ Every model runs at the maximum reasoning effort and context tier that
 | `gpt-6.2-sol` | `max` | `long_context` |
 | `gpt-5.6-sol` | `max` | `long_context` |
 | `gpt-6.2-astra` | `max` | `long_context` |
+| `gpt-6.3-astra` | `max` | `long_context` |
 | `gemini-4-neon` | `xhigh` | `long_context` |
 | `mai-code-2` | `max` | `default` |
 | `gpt-6-luna` | `max` | `long_context` |

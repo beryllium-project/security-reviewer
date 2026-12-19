@@ -3,7 +3,7 @@
 
 # Security-reviewer handoff
 
-**Last updated:** 2026-12-14 (UTC)
+**Last updated:** 2026-12-19 (UTC)
 
 ## Overall position
 
@@ -204,18 +204,20 @@ denylisted term and four new launch-pin checks; and
   incompletely decoded or unimplemented ranges at protection boundaries. This
   is a pending review task, not a finding or authorization to begin an
   engagement.
-- **`PMR-174` commit (`PMR-174-Q01`).** `PMR-174` is returned `needs_human`
+- **`PMR-180` commit (`PMR-180-Q01`).** `PMR-180` is returned `needs_human`
   below: agents may not run Git here, so the responsible human creates the
-  single owner commit containing this handoff from the ten paths in that
-  row. The Project Manager then verifies the commit and closes `PMR-174`
+  single owner commit containing this handoff from the three paths in that
+  row. The Project Manager then verifies the commit and closes `PMR-180`
   independently.
 - **Remaining sibling target registration is owner-side.** Threat-modeler
   registered `security-reviewer` at owner commit `c4126b6`; the
   analysis-workbook registration remains requested as `PMR-050`.
-- **Push is a separate responsible-human decision.** The `PMR-174` commit,
-  once created, is local only. Any push to the public `origin` first passes
-  the publication gate (`check publication gate`) and needs the responsible
-  human's own decision; no push is requested.
+- **Push is a separate responsible-human decision.** The handoff commit
+  `4e64db518aed7ba3873f405526aa06e25a1078d3` is one ahead of last-fetched
+  `origin/main`, and the `PMR-180` commit, once created, is also local only.
+  Any push to the public `origin` first passes the publication gate
+  (`check publication gate`) and needs the responsible human's own decision;
+  no push is requested.
 - **No first engagement.** The workflow has been exercised only against
   synthetic fixtures by the maintained suite, not against a real target. A
   security review runs only on explicit responsible-human request; none is
@@ -255,11 +257,11 @@ denylisted term and four new launch-pin checks; and
 
 ## Restartable next action
 
-The responsible human answers `PMR-174-Q01`: after reviewing the diff of the
-ten paths in the `PMR-174` row, they create the single owner commit
+The responsible human answers `PMR-180-Q01`: after reviewing the diff of the
+three paths in the `PMR-180` row, they create the single owner commit
 containing this handoff with the command given under that question, on
-parent `015c5616852060a7a451438663ba03c8a9a9226a`. The Project Manager then
-verifies it and closes `PMR-174`. Any push to the public `origin` is a
+parent `4e64db518aed7ba3873f405526aa06e25a1078d3`. The Project Manager then
+verifies it and closes `PMR-180`. Any push to the public `origin` is a
 separate responsible-human decision that first passes the publication gate
 (`check publication gate`). The Beryllium physical-address-aliasing follow-up
 under `Open items` is also pending and requires a newly confirmed engagement
@@ -351,6 +353,35 @@ coordination decision, not sibling research or analysis, so the
 this repository's execution boundary, the session ran one read-only `ls`
 listing of this repository; it changed nothing.
 
+On 2026-12-19 (UTC) the Project Manager started this unattended owner
+session under `PMD-20261127-001`, with pushing blocked, on `claude-opus-5.5`
+/ `max` / `long_context`; its packet selected only `PMR-180`. The session
+verified the packet SHA-256
+`a77d708ef925a4a68e0f9ebe93cbce79773c7b98a97840d0ee71628d08a4e860` with the
+allowlisted `hash-file` mode of `scripts/readonly-inspect.sh`, and `main` at
+`4e64db518aed7ba3873f405526aa06e25a1078d3` from the clone's `HEAD`,
+`refs/heads/main`, and reflog files, running no Git command. It took the
+logical workspace entry from its launch directory and confirmed the same
+physical entry through the admitted resolver and
+`bash ./scripts/readonly-inspect.sh path workspace`, without running `pwd`,
+because this repository admits no arbitrary shell. The launcher's preflight
+required a clean worktree, refused to start beside another Copilot session
+in this component, and holds the writer reservation; no Git index lock was
+present. The `workspace://SOT.md` startup anchor hashed to
+`3bcb41acbc6a9d864c352d0783d4b2cbeb4787159c3f4f757ce86cc3792bd5ad`, equal to
+the pinned tasking digest. The resolver form these instructions admit, run
+instead of the packet's environment-variable form, validated Project Manager
+commit `87d8518643a1cd639dad5cc964e3a88f6cdd834c` and request-table blob
+`994bdcd74f35c33d1544bfda88767344b39f3890`, both matching the packet, and
+returned only `PMR-180`. The resolver output was treated as discovery, not
+authorization. `PMD-20261201-001` was applied as a Project Manager
+coordination decision, not sibling research or analysis, so the
+`cross-repo-collaboration` skill was not triggered. Outside this
+repository's execution boundary, the session ran two read-only shell
+commands before it confined itself to the allowlist: a `sed` and `grep`
+listing of `scripts/readonly-inspect.sh`, and an `ls` of the packet
+directory whose output was discarded; neither changed anything.
+
 ## Project Manager return
 
 | Related IDs | Result | Evidence | Validation | Repository state | Requested Project Manager action |
@@ -365,7 +396,8 @@ listing of this repository; it changed nothing.
 | `PMR-138` | `completed` | The single replacement commit containing this row, with parent `c2edac70afdfe5b0bb90e237487cd168fb91e900`, replacing the two later commits on public `main`; exact SHA returned separately. It carries forward the earlier publication-safety maintenance and the `PMR-118` / `PMR-123` changes with no embedded denylisted identifier in any form: `scripts/lint-review-manifest.mjs` drops the identifier-specific manifest check and keeps the `unlisted` qualification rule; `tests/test-review-manifest.mjs` drops the identifier test and keeps the `unlisted` tests; `scripts/validate-security-review.sh` delegates the package scan to the installed gate's `scan-tree` (a `note` and skip without it, fail closed when an installed gate cannot scan); `tests/validate-agent.sh` delegates the publishable-file scan to the installed gate and tests the delegation with a synthetic term; `README.md` documents the optional gate; this `HANDOFF.md` names the replacement commit and keeps replaced commit identifiers out of public text. No file is added or deleted | `bash ./tests/validate-agent.sh`: `487 passed, 0 failed`, including the installed gate's `scan-tree` `PASS` over 124 publishable repository files and the synthetic-term delegation tests; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git, so `git diff --check` and the gate audit of the repaired history are responsible-human steps; no known failures | `main`; replacement commit on `c2edac7`, diverged from the remote-tracking `origin/main` (which holds the replaced commits) until the force push with lease; the agent did not push, fetch, or change visibility; no remote backup of the replacement commit; both visibility changes follow `PMD-20261108-002` and are human-run; this launcher-started owner session stays active for `PMR-141`, and its reservation is released when the responsible human ends it | After the responsible human's gate audit, force push with lease, and `git fetch --prune --tags origin`, run `audit --all-refs` of this clone and close `PMR-138` when it passes; then verify `PMR-118` and `PMR-123` against this commit; after any return to public visibility, confirm the live view with `audit --remote origin` |
 | `PMR-141` | `completed` | Owner commit `68f4379bdd96db622eaa728bfd4fdcc60ec47c1b`, with parent `8055becd9b785ffa8bf389b15eb5adbafaf86036`, which first held this row; the later `PMR-151` return commit records its exact SHA. A short `## Publication gate` section in `.github/copilot-instructions.md`, `.github/agents/security-reviewer.agent.md`, and `AGENT-INTERFACE.md`: before any push to a public remote, public repository creation, visibility change, or public release, pull-request, issue, or wiki text, and on the trigger phrase `check publication gate` or an obvious variant, the agent loads the user-level `beryllium-publication-gate` skill and applies `python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate check --repo . --remote <remote>` (and, after fetching every ref including tags, `python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate audit --repo . --all-refs` before public repository creation or a visibility change), stops on exit 1 or 2 or an unreported result, never bypasses hooks, and calls a non-public model `unlisted` with nothing else said about it. Per the request's coordination note, the gate runs Python and Git, which the agent may not run here, so both commands are admitted as responsible-human commands: each execute allowlist names them as outside it, and the agent's execute allowlist is unchanged. A `README.md` safety-boundary pointer; contract checks in `tests/validate-agent.sh`; this `HANDOFF.md`. No new executable, script change, engagement, package, or target execution | `bash ./tests/validate-agent.sh`: `530 passed, 0 failed`, including the installed gate's `scan-tree` `PASS` over 124 publishable repository files and 43 new `Publication gate` checks; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git; the responsible human's commit command ran `git diff --check` before `git commit`, and the commit exists, so it exited 0; no known failures | `main`; `68f4379` is one ahead of last-fetched `origin/main` at `8055bec`, behind 0, and is the parent of the `PMR-151` return commit; not pushed; no remote backup; the responsible human created it and reported `done`; session and reservation state as in the `PMR-151` row | Verify the returned commit and close `PMR-141` independently; no push authority is requested |
 | `PMR-151` | `completed` | Owner commit `015c5616852060a7a451438663ba03c8a9a9226a`, with parent `68f4379bdd96db622eaa728bfd4fdcc60ec47c1b`, which first held this row; the `PMR-174` return records its exact SHA. The launch in `README.md` (`## Quick start`) and `AGENT-INTERFACE.md` (`## Invocation`) changes from `cd security-reviewer && copilot` (then `/agent security-reviewer`) to `cd security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer`, passing `--agent security-reviewer` on the same command; the documentation of the running Copilot CLI build (1.0.112-0) lists `--model`, `--reasoning-effort` with `max`, `--context` with `long_context`, and `--agent`. No contract test asserted the old text; `tests/validate-agent.sh` now requires the pinned line in both files and refuses any lowercase `copilot` launch there that does not name the three options on the same line. This `HANDOFF.md` records the `PMR-141` commit and this return. No model, effort, or context exception, engagement, or target execution | `bash ./tests/validate-agent.sh`: `534 passed, 0 failed`, including the installed gate's `scan-tree` `PASS` over 124 publishable repository files and four new launch-pin checks; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git, so `git diff --check` runs in the responsible human's commit command; no known failures | `main`; at return, `015c561` was two ahead of last-fetched `origin/main` at `8055bec` (with `68f4379`), behind 0, and not pushed, and the responsible human created it; the Project Manager records that the responsible human pushed both commits on 2026-11-16, and the remote-tracking `origin/main` is now at `015c561`; that launcher-started session has ended | Verify the returned commit and close `PMR-151` independently; no push authority is requested |
-| `PMR-174` | `needs_human` | No commit exists yet: agents may not run Git in this component (`.github/copilot-instructions.md`, `## Execution boundary`), so the responsible human creates the single owner commit containing this row, with parent `015c5616852060a7a451438663ba03c8a9a9226a` (`PMR-174-Q01`); its exact SHA is returned separately. Uncommitted owner changes in exactly ten paths. `.github/copilot-instructions.md` gains `## Model SOP`: `PMD-20261201-001` supersedes the one-model rule of `PMD-20261006-001`; the default and the four profile pins stay `claude-opus-5.5` / `max` / `long_context` unless the responsible human directs otherwise; the six alternatives and three mechanical-tier models that the record names are admitted when the responsible human or this repository's own committed settings request them, each at the maximum in the record's ten-row table; `gpt-6-luna` is the mechanical default; each alternative is named on the launch because the user-level hook fills an omitted model with the default; a code or security review defaults, as appropriate, to a different model family; complex coding and planning get one review round, with no iteration loop; a non-public model is `unlisted`, with nothing else said; no silent fallback, plus the record's transition rule and the `/subagents` agent-type note. Its request sentence keeps the request-only security review, now by default on a different family. `.github/agents/security-reviewer.agent.md`, `.github/agents/security-evidence.agent.md`, `.github/agents/security-research.agent.md`, `.github/agents/security-finding-review.agent.md`, `.github/skills/beryllium-security-review/SKILL.md`, `AGENT-INTERFACE.md`, and `README.md` replace the `same single project model` and `There is no role-specific model, ...` wording and point to `## Model SOP`; the orchestrator and skill state the engagement's model and family as soon as the target is named and ask before a same-family review that the request did not choose (scope-block line `Engagement model and family check:`, part of reconfirmation); `security-finding-review` defaults to a different family from the orchestrator (`gpt-6.2-sol` / `max` / `long_context` under a `claude` orchestrator, otherwise `claude-opus-5.5`); no specialist runs on a mechanical-tier model. `tests/validate-agent.sh` adds `refute_flat_text`, refutes the retired wording across line wraps, drops `xhigh`, `claude-fable`, and the `default` context tier from the retired list, and asserts the SOP, including the ten maxima rows. This `HANDOFF.md`. Profile pins, the pinned launch line, scripts, contracts, templates, and package rules are unchanged; no engagement, package, or target execution | `bash ./tests/validate-agent.sh`: `621 passed, 0 failed`, including the installed gate's `scan-tree` `PASS` over 124 publishable repository files; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git, so `git diff --check` runs first in the responsible human's commit command. One review round before the commit (SOP disposition 5): the `rubber-duck` launch on `gpt-6.2-sol` / `max` / `long_context` was denied by the installed hook, which still enforces `PMD-20261006-001`, so the round ran on `claude-opus-5.5` / `max` / `long_context` under disposition 7. It returned five findings, none blocking: four are fixed (the finding-review default is named and reconciled with the specialist default; mechanical-tier models are kept out of specialist work; the `/subagents` agent-type note; the retired-pattern lists) and one in part (the intake model check now runs as soon as the target is named, covers unknown authorship, recommends a model, and enters the scope block and its reconfirmation, but gives no relaunch command, as recorded under `Known limitations`); no known failures | `main` at `015c5616852060a7a451438663ba03c8a9a9226a`, 0/0 with last-fetched `origin/main` at the same commit; no tags; worktree dirty with exactly the ten paths, uncommitted and unstaged; not pushed; no backup (public `origin`); the Project Manager started this session unattended under `PMD-20261127-001`; its launcher holds the writer reservation until the session exits, and no other session is known active | Relay `PMR-174-Q01`; once the commit exists, verify it against the ten paths and close `PMR-174` independently; no push authority is requested |
+| `PMR-174` | `completed` | Owner commit `b4497e520999524f078bdcb09bf9164eeb381a9a`, with parent `015c5616852060a7a451438663ba03c8a9a9226a`, which first held this row; the `PMR-180` return records its exact SHA. Agents may not run Git in this component (`.github/copilot-instructions.md`, `## Execution boundary`), so this row was first returned `needs_human` and the responsible human created that commit in answer to `PMR-174-Q01`. Owner changes in exactly ten paths. `.github/copilot-instructions.md` gains `## Model SOP`: `PMD-20261201-001` supersedes the one-model rule of `PMD-20261006-001`; the default and the four profile pins stay `claude-opus-5.5` / `max` / `long_context` unless the responsible human directs otherwise; the six alternatives and three mechanical-tier models that the record names are admitted when the responsible human or this repository's own committed settings request them, each at the maximum in the record's ten-row table; `gpt-6-luna` is the mechanical default; each alternative is named on the launch because the user-level hook fills an omitted model with the default; a code or security review defaults, as appropriate, to a different model family; complex coding and planning get one review round, with no iteration loop; a non-public model is `unlisted`, with nothing else said; no silent fallback, plus the record's transition rule and the `/subagents` agent-type note. Its request sentence keeps the request-only security review, now by default on a different family. `.github/agents/security-reviewer.agent.md`, `.github/agents/security-evidence.agent.md`, `.github/agents/security-research.agent.md`, `.github/agents/security-finding-review.agent.md`, `.github/skills/beryllium-security-review/SKILL.md`, `AGENT-INTERFACE.md`, and `README.md` replace the `same single project model` and `There is no role-specific model, ...` wording and point to `## Model SOP`; the orchestrator and skill state the engagement's model and family as soon as the target is named and ask before a same-family review that the request did not choose (scope-block line `Engagement model and family check:`, part of reconfirmation); `security-finding-review` defaults to a different family from the orchestrator (`gpt-6.2-sol` / `max` / `long_context` under a `claude` orchestrator, otherwise `claude-opus-5.5`); no specialist runs on a mechanical-tier model. `tests/validate-agent.sh` adds `refute_flat_text`, refutes the retired wording across line wraps, drops `xhigh`, `claude-fable`, and the `default` context tier from the retired list, and asserts the SOP, including the ten maxima rows. This `HANDOFF.md`. Profile pins, the pinned launch line, scripts, contracts, templates, and package rules are unchanged; no engagement, package, or target execution | `bash ./tests/validate-agent.sh`: `621 passed, 0 failed`, including the installed gate's `scan-tree` `PASS` over 124 publishable repository files; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git, so `git diff --check` runs first in the responsible human's commit command. One review round before the commit (SOP disposition 5): the `rubber-duck` launch on `gpt-6.2-sol` / `max` / `long_context` was denied by the installed hook, which still enforces `PMD-20261006-001`, so the round ran on `claude-opus-5.5` / `max` / `long_context` under disposition 7. It returned five findings, none blocking: four are fixed (the finding-review default is named and reconciled with the specialist default; mechanical-tier models are kept out of specialist work; the `/subagents` agent-type note; the retired-pattern lists) and one in part (the intake model check now runs as soon as the target is named, covers unknown authorship, recommends a model, and enters the scope block and its reconfirmation, but gives no relaunch command, as recorded under `Known limitations`); no known failures | `main`; at return, `main` was at `015c5616852060a7a451438663ba03c8a9a9226a`, 0/0 with last-fetched `origin/main` at the same commit, with no tags and the ten paths uncommitted and unstaged; the Project Manager records that the responsible human then created `b4497e5` and that `015c561..b4497e5` was published to the public `origin` on the responsible human's `publish sop` (`PMD-20261201-002`) after the gate's `check` passed; the remote-tracking `origin/main` is now at `b4497e5`; that unattended session exited on 2026-12-01 | None: the Project Manager verified `b4497e5` against the ten paths and closed `PMR-174` on 2026-12-01; no push authority is requested |
+| `PMR-180` | `needs_human` | No commit exists yet: agents may not run Git in this component (`.github/copilot-instructions.md`, `## Execution boundary`), so the responsible human creates the single owner commit containing this row, with parent `4e64db518aed7ba3873f405526aa06e25a1078d3` (`PMR-180-Q01`); its exact SHA is returned separately. Uncommitted owner changes in exactly three paths. In `.github/copilot-instructions.md`, `## Model SOP`, the admitted-model sentence names `gpt-6.3-astra` after `gpt-6.2-astra`, and the maxima table gains a `gpt-6.3-astra` row at `max` / `long_context` after the `gpt-6.2-astra` row, as `PMD-20261201-001` dispositions 2 and 3 have them at Project Manager commit `af0980779d0c9858f305d57ab78dc5d6da2840e2`; the table's CLI note adds that `gpt-6.3-astra` comes from CLI 1.0.129-5, as the record states. `tests/validate-agent.sh` pins the new row beside the ten earlier rows. This `HANDOFF.md`: this row, `PMR-180-Q01`, `Open items`, `Restartable next action`, the coordination paragraph, and the `PMR-174` row and question, refreshed with commit `b4497e5` and its publication. No default, profile pin, other model, rule, script, contract, template, or package changes; no engagement or target execution | `bash ./tests/validate-agent.sh`: `622 passed, 0 failed` (the `PMR-174` tree's 621 plus the new row), including the installed gate's `scan-tree` `PASS` over 124 publishable repository files; `bash ./scripts/update-index.sh --check`: exit 0; this session ran no Git, so `git diff --check` runs first in the responsible human's commit command. One review round before the commit (SOP disposition 5) ran through `rubber-duck` on `gpt-6.2-sol` / `max` / `long_context`, a different family from the authoring `claude-opus-5.5`; the launch was not denied. It found no blocking issue, judged the CLI-note qualifier within scope, and returned three non-blocking findings, all fixed: the `PMR-174` row's stale requested action, a path-limited commit in `PMR-180-Q01`, and this cell's separation of check results from process compliance. No test or check failures; the two read-only commands run outside the execution allowlist are recorded in the 2026-12-19 `Coordination update` paragraph | `main` at `4e64db518aed7ba3873f405526aa06e25a1078d3`, one ahead of and zero behind last-fetched `origin/main` at `b4497e520999524f078bdcb09bf9164eeb381a9a`, read from the clone's ref files without a fetch; no tags; the launcher's preflight found the worktree clean, and this session changed exactly the three paths, uncommitted and unstaged; not pushed; no backup (public `origin`); the Project Manager started this session unattended under `PMD-20261127-001`; its launcher holds the writer reservation until the session exits and then releases it, and no other session is known active | Relay `PMR-180-Q01`; once the commit exists, verify it against the three paths and close `PMR-180` independently; no push authority is requested |
 
 ### `PMR-174-Q01`
 
@@ -396,3 +428,36 @@ listing of this repository; it changed nothing.
   a hook reinstall, review approval, acceptance, risk acceptance,
   publication, release, or any other gate; it does not change the rule that
   agents run no Git here.
+- **Answered:** `commit`. The responsible human created
+  `b4497e520999524f078bdcb09bf9164eeb381a9a` on parent `015c561`, and the
+  Project Manager closed `PMR-174` on 2026-12-01.
+
+### `PMR-180-Q01`
+
+- **Kind:** `authorization`.
+- **Question:** Agents may not run Git in security-reviewer, so the
+  validated `PMR-180` change is uncommitted. Commit it?
+- **Why it blocks:** `PMR-180` asks for a local commit, and this component's
+  rules leave every Git command to the responsible human.
+- **Choices:** `commit`, commit exactly the three paths in the `PMR-180` row
+  on local `main` as one owner commit; `revise`, leave them uncommitted and
+  say what to change; `discard`, discard the uncommitted change and leave
+  `PMR-180` open.
+- **Recommended:** `commit`.
+- **Safe default while unanswered:** nothing is committed, pushed, or
+  discarded; the change stays in the worktree and `PMR-180` stays open.
+- **Exact scope:** one `git commit` in `component://security-reviewer` on
+  local `main`, parent `4e64db518aed7ba3873f405526aa06e25a1078d3`.
+- **Command, from this repository:**
+
+  ```sh
+  git diff --check && git commit -m "PMR-180: add gpt-6.3-astra to the model SOP (PMD-20261201-001)" --trailer "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" --trailer "Copilot-Session: 50f6d70f-d118-4f71-8978-1c79a423f051" -- .github/copilot-instructions.md tests/validate-agent.sh HANDOFF.md
+  ```
+
+- **Authorizes:** that one local commit of exactly those paths.
+- **Does not authorize:** a push (`origin` is public, so the gate's `check`
+  and the responsible human's own word for that push come first), a tag, a
+  remote or visibility change, an engagement, a default, profile-pin, or
+  other model change, a hook reinstall, review approval, acceptance, risk
+  acceptance, publication, release, or any other gate; it does not change
+  the rule that agents run no Git here.

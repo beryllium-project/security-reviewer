@@ -415,6 +415,7 @@ for row in \
     '| `gpt-6.2-sol` | `max` | `long_context` |' \
     '| `gpt-5.6-sol` | `max` | `long_context` |' \
     '| `gpt-6.2-astra` | `max` | `long_context` |' \
+    '| `gpt-6.3-astra` | `max` | `long_context` |' \
     '| `gemini-4-neon` | `xhigh` | `long_context` |' \
     '| `mai-code-2` | `max` | `default` |' \
     '| `gpt-6-luna` | `max` | `long_context` |' \
