@@ -3,7 +3,7 @@
 
 # Security-reviewer handoff
 
-**Last updated:** 2026-12-01 (UTC)
+**Last updated:** 2026-12-14 (UTC)
 
 ## Overall position
 
@@ -189,6 +189,21 @@ denylisted term and four new launch-pin checks; and
 
 ## Open items
 
+- **Beryllium physical-address aliasing and protection-bypass follow-up.**
+  In the next explicitly scoped Beryllium security review, check whether
+  unimplemented DDR-controller addresses, memory holes, incomplete address
+  decoding, wraparound, mirroring, or other physical-address aliases can
+  resolve to protected implemented memory and bypass PMP or another isolation
+  boundary. Use the public SpaceMIT OpenSBI fix
+  <https://github.com/spacemit-com/opensbi/commit/f9f256fdb6a75c7b3be63d487c68bf5dffc13ca3>
+  as the initiating lead, search Beryllium for analogous patterns beyond that
+  exact DDRC case, and assess fail-closed handling of installed-memory
+  discovery, range arithmetic, translation failures, protection-region
+  alignment, locking, and coverage. Generalize the resulting review method so
+  future security reviews explicitly examine hardware address aliases and
+  incompletely decoded or unimplemented ranges at protection boundaries. This
+  is a pending review task, not a finding or authorization to begin an
+  engagement.
 - **`PMR-174` commit (`PMR-174-Q01`).** `PMR-174` is returned `needs_human`
   below: agents may not run Git here, so the responsible human creates the
   single owner commit containing this handoff from the ten paths in that
@@ -246,9 +261,10 @@ containing this handoff with the command given under that question, on
 parent `015c5616852060a7a451438663ba03c8a9a9226a`. The Project Manager then
 verifies it and closes `PMR-174`. Any push to the public `origin` is a
 separate responsible-human decision that first passes the publication gate
-(`check publication gate`). No other owner work is pending in this
-component; do not begin an engagement without an explicit responsible-human
-request.
+(`check publication gate`). The Beryllium physical-address-aliasing follow-up
+under `Open items` is also pending and requires a newly confirmed engagement
+scope before any target inspection; do not begin an engagement without an
+explicit responsible-human request.
 
 ## Coordination update
 
